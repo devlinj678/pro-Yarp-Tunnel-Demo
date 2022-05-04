@@ -49,6 +49,10 @@ internal class WebSocketStream : Stream, IValueTaskSource<object?>
     {
         throw new NotSupportedException();
     }
+    public override Task FlushAsync(CancellationToken cancellationToken)
+    {
+        return Task.CompletedTask;
+    }
 
     public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
     {
